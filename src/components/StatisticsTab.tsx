@@ -5,10 +5,11 @@ import { BarChart3, TrendingUp, Sparkles, Filter } from 'lucide-react';
 export const StatisticsTab: React.FC = () => {
   const [filterType, setFilterType] = useState<'all' | 'hot' | 'cold'>('all');
 
-  // Compute frequencies for 1 - 49
+  // Compute frequencies for 1 - maxNumber
+  const maxNumber = Math.max(49, ...HISTORICAL_DRAWS.flatMap(d => [...d.winningNumbers, d.additionalNumber]));
   const stats: { number: number; count: number; asMain: number; asAdd: number; lastDrawnDraw: number }[] = [];
 
-  for (let num = 1; num <= 49; num++) {
+  for (let num = 1; num <= maxNumber; num++) {
     let mainCount = 0;
     let addCount = 0;
     let lastDraw = 0;

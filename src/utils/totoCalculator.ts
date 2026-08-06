@@ -68,9 +68,10 @@ export function calculateBoardPrizes(
   let combinations: number[][] = [];
 
   if (board.betType === 'systemRoll') {
-    // 5 numbers selected, the 6th number is each of the other 44 numbers
+    // 5 numbers selected, the 6th number is each of the remaining numbers
     const remainingNumbers: number[] = [];
-    for (let i = 1; i <= 49; i++) {
+    const maxRoll = Math.max(49, ...draw.winningNumbers, draw.additionalNumber || 49);
+    for (let i = 1; i <= maxRoll; i++) {
       if (!selectedNumbers.includes(i)) {
         remainingNumbers.push(i);
       }

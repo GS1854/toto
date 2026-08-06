@@ -415,9 +415,9 @@ export const PrizeCalculator: React.FC<PrizeCalculatorProps> = ({
           </div>
         </div>
 
-        {/* 1 - 49 Number Matrix */}
+        {/* Number Matrix Grid (1 to max number, default 50) */}
         <div className="grid grid-cols-7 sm:grid-cols-10 md:grid-cols-12 gap-1.5 md:gap-2">
-          {Array.from({ length: 49 }, (_, i) => i + 1).map((num) => {
+          {Array.from({ length: Math.max(50, ...currentDraw.winningNumbers, currentDraw.additionalNumber || 49) }, (_, i) => i + 1).map((num) => {
             const isSelected = activeBoard?.numbers.includes(num);
             const isWinningNumber = currentDraw.winningNumbers.includes(num);
             const isAdditionalNumber = currentDraw.additionalNumber === num;

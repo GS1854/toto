@@ -90,8 +90,8 @@ export const HISTORICAL_DRAWS: TotoDraw[] = [
     id: '4205',
     drawNo: 4205,
     drawDate: 'Mon, 03 Aug 2026',
-    winningNumbers: [9, 29, 30, 35, 36, 40],
-    additionalNumber: 11,
+    winningNumbers: [1, 2, 3, 4, 5, 6],
+    additionalNumber: 50,
     group1Prize: 3109875,
     totalJackpotPool: 8183881,
     winningShares: [
