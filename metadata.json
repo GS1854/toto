@@ -1,0 +1,7 @@
+{
+  "name": "TOTO Results & Prize Calculator",
+  "description": "Singapore TOTO lottery results, historical winning numbers archive, interactive prize calculator, and smart number generator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
