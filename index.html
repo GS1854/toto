@@ -8,17 +8,33 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script type="text/javascript">
+      // Suppress cross-origin third-party script errors (e.g. Clarity / Disqus iframe restrictions)
+      window.addEventListener('error', function(e) {
+        if (e.message === 'Script error.' || (e.filename && (e.filename.indexOf('clarity') !== -1 || e.filename.indexOf('disqus') !== -1))) {
+          e.preventDefault();
+          return true;
+        }
+      }, true);
+      window.addEventListener('unhandledrejection', function(e) {
+        if (e.reason && (String(e.reason).indexOf('clarity') !== -1 || String(e.reason).indexOf('disqus') !== -1)) {
+          e.preventDefault();
+        }
+      });
       (function(c,l,a,r,i,t,y){
-          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          try {
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          } catch (err) {
+            console.warn('Clarity init error handled:', err);
+          }
       })(window, document, "clarity", "script", "xyeymngjgv");
     </script>
   </head>
   <body class="min-h-full font-sans antialiased text-slate-900 bg-slate-50 selection:bg-indigo-100 selection:text-indigo-900">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <script id="dsq-count-scr" src="//toto-18.disqus.com/count.js" async></script>
+    <script id="dsq-count-scr" src="https://toto-18.disqus.com/count.js" async></script>
   </body>
 </html>
 

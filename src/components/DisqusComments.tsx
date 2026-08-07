@@ -3,28 +3,40 @@ import { MessageSquare } from 'lucide-react';
 
 export const DisqusComments: React.FC = () => {
   useEffect(() => {
-    // Check if embed script is already loaded
-    const existingScript = document.getElementById('disqus-embed-script');
+    try {
+      (window as any).disqus_config = function (this: any) {
+        this.page.url = window.location.href.split('#')[0];
+        this.page.identifier = 'toto-singapore-pools';
+      };
 
-    if ((window as any).DISQUS) {
-      try {
-        (window as any).DISQUS.reset({
-          reload: true,
-          config: function (this: any) {
-            this.page.url = window.location.href;
-            this.page.identifier = 'toto-singapore-pools';
-          },
-        });
-      } catch (e) {
-        console.warn('Disqus reset error:', e);
+      if ((window as any).DISQUS) {
+        try {
+          (window as any).DISQUS.reset({
+            reload: true,
+            config: function (this: any) {
+              this.page.url = window.location.href.split('#')[0];
+              this.page.identifier = 'toto-singapore-pools';
+            },
+          });
+        } catch (e) {
+          console.warn('Disqus reset error:', e);
+        }
+      } else {
+        const existingScript = document.getElementById('disqus-embed-script');
+        if (!existingScript) {
+          const s = document.createElement('script');
+          s.id = 'disqus-embed-script';
+          s.src = 'https://toto-18.disqus.com/embed.js';
+          s.setAttribute('data-timestamp', (+new Date()).toString());
+          s.async = true;
+          s.onerror = (e) => {
+            console.warn('Disqus script loading prevented or blocked:', e);
+          };
+          (document.head || document.body).appendChild(s);
+        }
       }
-    } else if (!existingScript) {
-      const s = document.createElement('script');
-      s.id = 'disqus-embed-script';
-      s.src = 'https://toto-18.disqus.com/embed.js';
-      s.setAttribute('data-timestamp', (+new Date()).toString());
-      s.async = true;
-      (document.head || document.body).appendChild(s);
+    } catch (err) {
+      console.warn('Disqus initialization caught:', err);
     }
   }, []);
 
